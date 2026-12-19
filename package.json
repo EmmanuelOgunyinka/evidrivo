@@ -1,0 +1,52 @@
+{
+  "name": "proofloop",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "check:licenses": "license-checker-rseidelsohn --production --onlyAllow \"MIT;MIT-0;MIT OR X11;Apache-2.0;Apache 2.0;BSD-2-Clause;BSD-3-Clause;0BSD;ISC;PostgreSQL;Unlicense;CC0-1.0;CC-BY-4.0\" --excludePrivatePackages",
+    "check:licenses:dev": "license-checker-rseidelsohn --onlyAllow \"MIT;MIT-0;MIT OR X11;Apache-2.0;Apache 2.0;BSD-2-Clause;BSD-3-Clause;0BSD;ISC;PostgreSQL;Unlicense;CC0-1.0;CC-BY-4.0;MPL-2.0\" --excludePrivatePackages"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0",
+    "@electric-sql/pglite": "^0.5.8",
+    "drizzle-orm": "^0.45.2",
+    "next": "16.3.4",
+    "nodemailer": "^10.0.0",
+    "postgres": "^3.4.9",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.13.3",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.1.1",
+    "axe-core": "^4.13.0",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.4",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "license-checker-rseidelsohn": "^5.0.1",
+    "tsx": "^4.23.13",
+    "typescript": "^5",
+    "vitest": "^5.0.0"
+  },
+  "overrides": {
+    "sharp": "file:vendor/sharp-stub"
+  }
+}

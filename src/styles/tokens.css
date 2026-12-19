@@ -1,0 +1,137 @@
+/*
+ * Evidrivo design tokens. DESIGN.md (project root) is the normative
+ * reference; scripts/contrast-check.mjs measures every pair it documents.
+ *
+ * Two layers:
+ *  - `--pl-*` legacy names stay stable so existing feature CSS keeps
+ *    working; their values now point at the semantic layer.
+ *  - `--ev-*` semantic tokens name a job (text, action, surface, border,
+ *    provenance, status, chart), not a hue. New CSS uses these.
+ */
+
+:root {
+  /* ---- Brand primitives (preserved from the live product) ---- */
+  --ev-brand-green: #176858;
+  --ev-brand-green-deep: #0f5246;
+  --ev-brand-green-text: #175f51;
+  --ev-brand-ink: #142e38;
+  --ev-brand-offwhite: #f8faf8;
+  --ev-brand-mint: #e8f3ed;
+
+  /* ---- Text ---- */
+  --ev-text-primary: #142e38;
+  --ev-text-secondary: #475b61; /* 7.15:1 on white; replaces #576b71 */
+  --ev-text-brand: #175f51;
+  --ev-text-on-action: #ffffff;
+  --ev-text-disabled: #5e6f74;
+
+  /* ---- Surfaces ---- */
+  --ev-surface-canvas: #f8faf8;   /* page ground */
+  --ev-surface: #ffffff;          /* cards, panels, inputs */
+  --ev-surface-sunken: #f3f7f4;   /* quiet wells inside a card */
+  --ev-surface-selected: #edf4ee; /* selected list item */
+
+  /* ---- Borders ---- */
+  --ev-border-subtle: #d9e3df;   /* decorative dividers only (not meaningful) */
+  --ev-border-control: #7b8d88;  /* inputs, selects, checkboxes, card edges that bound a control: >=3:1 */
+  --ev-border-selected: #176858;
+  --ev-focus-ring: #2f7f6e;
+
+  /* ---- Actions ---- */
+  --ev-action-primary: #176858;
+  --ev-action-primary-hover: #0f5246;
+  --ev-action-secondary: #ffffff;
+  --ev-action-secondary-hover: #edf4ee;
+  --ev-action-disabled: #eef1ef;
+  --ev-action-destructive: #a3262a; /* deleting account/data only; never student evidence */
+
+  /* ---- Provenance: who said this ---- */
+  --ev-provenance-ai-text: #4b3f8f;
+  --ev-provenance-ai-surface: #f3f1fa;
+  --ev-provenance-ai-border: #6c5fb0;     /* drawn dashed */
+  --ev-provenance-instructor-text: #175f51;
+  --ev-provenance-instructor-surface: #e8f3ed;
+  --ev-provenance-instructor-border: #176858; /* drawn solid */
+
+  /* ---- Evidence statuses (always paired with an icon and a text label) ---- */
+  --ev-status-sufficient-text: #175f51;
+  --ev-status-sufficient-surface: #e8f3ed;
+  --ev-status-sufficient-mark: #176858;
+  --ev-status-mixed-text: #1f5378;
+  --ev-status-mixed-surface: #e9f1f8;
+  --ev-status-mixed-mark: #2b6a98;
+  --ev-status-insufficient-text: #7a4b0c;
+  --ev-status-insufficient-surface: #fbf2e2;
+  --ev-status-insufficient-mark: #a1650f;
+  --ev-status-review-text: #3e4f55;
+  --ev-status-review-surface: #eef1f0;
+  --ev-status-review-mark: #6b7c80;
+
+  /* ---- Review states ---- */
+  --ev-state-unreviewed-text: #3e4f55;
+  --ev-state-unreviewed-surface: #eef1f0;
+  --ev-state-confirmed-text: #175f51;
+  --ev-state-confirmed-surface: #e8f3ed;
+  --ev-state-rejected-text: #4a4f57;
+  --ev-state-rejected-surface: #f1f1f3;
+
+  /* ---- System feedback ---- */
+  --ev-feedback-error-text: #a3262a;
+  --ev-feedback-error-surface: #fdf0f0;
+  --ev-feedback-success-text: #175f51;
+  --ev-feedback-success-surface: #e8f3ed;
+
+  /* ---- Charts (marks >=3:1 on white; series also carry pattern + label) ---- */
+  --ev-chart-sufficient: #176858;
+  --ev-chart-mixed: #2b6a98;
+  --ev-chart-insufficient: #a1650f;
+  --ev-chart-review: #6b7c80;
+  --ev-chart-axis: #475b61;
+  --ev-chart-grid: #d9e3df;
+
+  /* ---- Typography ---- */
+  --ev-font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --ev-font-editorial: Georgia, "Times New Roman", serif;
+
+  /* ---- Shape & depth ---- */
+  --ev-radius-sm: 6px;
+  --ev-radius-md: 8px;
+  --ev-radius-lg: 12px;
+  --ev-radius-xl: 16px;
+  --ev-radius-pill: 999px;
+  --ev-shadow-raised: 0 1px 2px rgba(20, 46, 56, 0.06);
+  --ev-shadow-overlay: 0 4px 12px rgba(20, 46, 56, 0.1);
+
+  /* ---- Legacy names (stable; values route to the semantic layer) ---- */
+  --pl-color-bg: var(--ev-surface);
+  --pl-color-fg: var(--ev-text-primary);
+  --pl-color-muted: var(--ev-text-secondary);
+  --pl-color-border: var(--ev-border-subtle);
+  --pl-color-accent: var(--ev-action-primary);
+  --pl-color-accent-fg: var(--ev-text-on-action);
+  --pl-color-success: #15803d;
+  --pl-color-warning: #b45309;
+  --pl-color-danger: var(--ev-feedback-error-text);
+
+  /* Spacing scale (4px base) */
+  --pl-space-1: 0.25rem;
+  --pl-space-2: 0.5rem;
+  --pl-space-3: 0.75rem;
+  --pl-space-4: 1rem;
+  --pl-space-6: 1.5rem;
+  --pl-space-8: 2rem;
+  --pl-space-12: 3rem;
+
+  /* Typography */
+  --pl-font-sans: var(--ev-font-sans);
+  --pl-font-size-sm: 0.875rem;
+  --pl-font-size-base: 1rem;
+  --pl-font-size-lg: 1.25rem;
+  --pl-font-size-xl: 1.75rem;
+
+  /* Layout */
+  --pl-radius: 0.65rem;
+  --pl-max-width: 72rem;
+}

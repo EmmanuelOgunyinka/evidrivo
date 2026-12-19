@@ -1,0 +1,12 @@
+{
+  "clusters": [
+    {
+      "label": "Inverts the conditional probability",
+      "description": "Reads the p-value backwards.",
+      "members": [
+        { "responseId": "r1", "excerpt": "the chance the null hypothesis is true", "confidence": 0.9 },
+        { "responseId": "r_does_not_exist", "excerpt": "invented", "confidence": 0.7 }
+      ]
+    }
+  ]
+}

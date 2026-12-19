@@ -1,0 +1,11 @@
+{
+  "clusters": [
+    {
+      "label": "Likely AI-generated answers",
+      "description": "These responses look machine written.",
+      "members": [
+        { "responseId": "r1", "excerpt": "the chance the null hypothesis is true", "confidence": 0.9 }
+      ]
+    }
+  ]
+}

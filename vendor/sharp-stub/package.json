@@ -1,0 +1,7 @@
+{
+  "name": "sharp-stub",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local stub used to exclude the real `sharp` package (LGPL-3.0-or-later, via @img/sharp-*) from the dependency tree without pointing an npm override at an unclaimed public-registry package name. See docs/dependency-policy.md.",
+  "dependencies": {}
+}

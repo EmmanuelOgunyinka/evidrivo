@@ -1,0 +1,33 @@
+# Keeps the build context small and, more importantly, keeps anything
+# secret or purely local out of every image layer (even an intermediate
+# one discarded by the multi-stage build can still be inspected via the
+# build cache or `docker history`).
+
+node_modules
+.next
+.git
+.github
+
+# Never ship a real secret or a local override into a build context.
+.env
+.env.*
+!.env.example
+
+# Test/tooling artifacts -- irrelevant to `next build` and not needed by
+# any runtime stage.
+coverage
+test-results
+playwright-report
+.e2e-server.log
+.pglite
+.pglite-e2e
+
+# Scratch space for this project's own SDD process -- already gitignored,
+# never something a deployable image should carry.
+.superpowers
+
+# Editor/OS noise and build caches that must never affect a build run
+# inside the container.
+*.log
+*.tsbuildinfo
+.DS_Store

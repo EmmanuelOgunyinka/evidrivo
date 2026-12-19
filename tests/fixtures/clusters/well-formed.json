@@ -1,0 +1,18 @@
+{
+  "clusters": [
+    {
+      "label": "Inverts the conditional probability",
+      "description": "Reads the p-value as the probability that the null hypothesis is true.",
+      "members": [
+        { "responseId": "r1", "excerpt": "the chance the null hypothesis is true", "confidence": 0.92 }
+      ]
+    },
+    {
+      "label": "Correct conditional reading",
+      "description": "States the p-value as a probability of the data assuming the null.",
+      "members": [
+        { "responseId": "r2", "excerpt": "assuming the null hypothesis is correct", "confidence": 0.88 }
+      ]
+    }
+  ]
+}
